@@ -1,3 +1,16 @@
+## Application / Service Layer
+
+### QuestService
+
+Responsibilities:
+
+- Coordinates quest-related workflows that affect multiple domain objects
+- Completes milestones by asking the correct Milestone to complete itself
+- Sends earned XP to DeveloperProfile
+- Adds completion-related Activity entries to ActivityLog
+- Keeps controllers thin
+- Keeps domain objects focused on their own rules
+
 # Domain Model
 
 ## DeveloperProfile
@@ -18,6 +31,7 @@ Responsibilities:
 - Finds quests
 - Filters quests by status
 - Calculates overall quest log statistics
+
 
 ## Quest
 
@@ -40,3 +54,13 @@ Responsibilities:
 - Tracks whether its XP has already been awarded
 - Completes itself and returns XP earned
 - Reopens itself without removing earned XP
+
+DeveloperProfile
+├── QuestLog
+│   └── Quest[]
+│       └── Milestone[]
+└── ActivityLog
+    └── Activity[]
+
+QuestService
+└── Coordinates workflows involving the domain objects above
